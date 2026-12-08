@@ -1473,7 +1473,7 @@ var lastTap=0;document.addEventListener('touchend',function(e){var n=Date.now();
     h+='</div><div class="sgt">'+esc(tr('setMore'))+'</div><div class="sg">';
     h+=blk(tr('setNav'),seg('snav',[{v:'',l:tr('navAsk')},{v:'apple',l:'Apple'},{v:'google',l:'Google'},{v:'waze',l:'Waze'}],np));
     h+=srow(tr('setPayAfter'),tog('spa',PAYAFTER),tr('setPayAfterS'));
-    h+='</div><details class="spriv"><summary>'+esc(tr('setPriv'))+'</summary><p>'+esc(tr('privTxt'))+'</p></details>'+faqHtml()+fbHtml()+'<div class="sabout">HUECCO · v50<br>'+esc(tr('setAbout'))+'</div></div>';
+    h+='</div><details class="spriv"><summary>'+esc(tr('setPriv'))+'</summary><p>'+esc(tr('privTxt'))+'</p></details>'+faqHtml()+fbHtml()+'<div class="sabout">HUECCO · v51<br>'+esc(tr('setAbout'))+'</div></div>';
     return h;
   }
   function renderSettings(){
@@ -1770,6 +1770,17 @@ var lastTap=0;document.addEventListener('touchend',function(e){var n=Date.now();
     else if(a==='see') $('bsee').click();
     else if(a==='car'){ if(getCar()){ S.carOpen=true; S.sheet=null; render(); } else showToast(tr('vcNoCar'),null,3000); }
     else if(a==='photo'){ PH.open=true; PH.res=null; PH.err=''; render(); }
+  }
+  function vcLocal(t){
+    var x=(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[¿?¡!.,]/g,' ').replace(/\s+/g,' ').trim();
+    var R=function(re){ return re.test(x); };
+    if(R(/\b(me'?n vaig|me voy|marxo|dejo (el )?sitio|deixo (el )?lloc|i'?m leaving|leaving)\b/)) return {text:t,action:'leaving'};
+    if(R(/\b(he aparcat|he aparcado|ja he aparcat|ya he aparcado|i parked|parked)\b/)) return {text:t,action:'parked'};
+    if(R(/\b(on es el meu cotxe|on tinc el cotxe|donde esta mi coche|donde tengo el coche|mi coche|el meu cotxe|where is my car)\b/)) return {text:t,action:'car'};
+    if(R(/\b(puc aparcar aqui|puedo aparcar aqui|can i park here|foto|senyal|senal)\b/)) return {text:t,action:'photo'};
+    if(R(/\b(veig un lloc|hi ha un lloc|veo un hueco|hay un hueco|i see a spot)\b/)) return {text:t,action:'see'};
+    var q=x.replace(/^(ei siri |oye siri )?(huecco |hueco )?/,'').replace(/^(vull |quiero |i want to )?(anar a |ir a |go to |porta'?m a |llevame a |take me to |busca'?m? |buscar |cerca |search |aparcar |aparcament |aparcamiento |parking |park )+/,'').replace(/^(a prop de |aprop de |cerca de |prop de |near |a |en |al |a la |de la |del |de )+/,'').trim();
+    return {text:t,action:q?'search':'none',query:q};
   }
   function vcCard(){
     var h='<div class="card vcc"><button type="button" class="x" data-a="vcx" aria-label="Cerrar">×</button>';
@@ -2194,6 +2205,8 @@ var lastTap=0;document.addEventListener('touchend',function(e){var n=Date.now();
     try{ localStorage.removeItem('plazas-calles-v2'); localStorage.removeItem('plazas-calles-v1'); }catch(e){}
     ensureStreets([(B[0]+B[2])/2,(B[1]+B[3])/2]);
     try{ if(IOS&&!window.navigator.standalone&&!lsGet('hueco-inst')&&!/[?&]auto=/.test(location.search)) setTimeout(function(){ if(!S.sheet&&!S.autoAsk){ S.instAsk=true; render(); } },6000); }catch(e){}
+    var vq=/[?&]v=([^&]*)/.exec(location.search);
+    if(vq){ var vt=''; try{ vt=decodeURIComponent(vq[1].replace(/\+/g,' ')); }catch(e){ vt=vq[1]; } try{ history.replaceState(null,'',location.pathname); }catch(e){} lsSet('hueco-onb2','1'); $('onb').style.display='none'; setTimeout(function(){ vcAct(vcLocal(vt)); },900); }
     var am=/[?&]auto=(parked|leaving)/.exec(location.search);
     if(am){
       try{ history.replaceState(null,'',location.pathname); }catch(e){}
