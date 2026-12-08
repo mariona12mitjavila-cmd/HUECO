@@ -478,18 +478,22 @@ html[data-theme=dark] .sbar{color:var(--txt)}
 .hsrow{top:calc(max(12px,env(safe-area-inset-top)) + 72px)!important}.rail{top:calc(max(12px,env(safe-area-inset-top)) + 134px)!important}.pills{top:calc(max(12px,env(safe-area-inset-top)) + 134px)!important}#toast{top:calc(max(12px,env(safe-area-inset-top)) + 196px)!important}
 .vcw{display:flex;gap:6px;height:34px;align-items:center;margin-bottom:6px}.vcw i{width:8px;height:14px;border-radius:4px;background:#2336FF;animation:vcb 1s ease-in-out infinite}.vcw i:nth-child(2){animation-delay:.15s;background:#D4FF3A}.vcw i:nth-child(3){animation-delay:.3s}
 @keyframes vcb{0%,100%{height:10px}50%{height:32px}}
+.top{align-items:center}.top .badge{flex:0 1 auto;min-height:0!important;height:48px;padding:0 16px 0 14px!important;border-radius:24px!important}
+.top #bt{gap:6px}.top #bt .num{font-size:26px!important}.top #bt .nl{font-size:13px}
+.tbtn{margin-left:auto;display:flex;gap:8px;align-items:center;pointer-events:none}.tbtn .fab,.tbtn .lang{pointer-events:auto;width:44px!important;height:44px!important;margin:0!important}
+.tbtn .fcam{background:#2336FF!important;color:#D4FF3A!important}
+.hsrow{top:calc(max(12px,env(safe-area-inset-top)) + 60px)!important}.pills{top:calc(max(12px,env(safe-area-inset-top)) + 120px)!important;right:14px!important}#toast{top:calc(max(12px,env(safe-area-inset-top)) + 178px)!important}
 </style>
 </head>
 <body>
 <div id="map" role="application" aria-label="Mapa"></div>
 <div class="top">
   <div id="badge" class="badge none" role="button" data-a="all" aria-live="polite"><span class="dot"></span><span><span id="bt">…</span><small id="bs"></small></span></div>
-  <button type="button" class="lang" id="gear" aria-label="Ajustes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></button>
-</div>
-<div class="hsrow"><button type="button" class="sbar" id="srch" aria-label="Buscar destino"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span id="sbt">¿Dónde vas?</span></button><button type="button" class="sbc sbm" id="mic" aria-label="Control por voz"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button type="button" class="sbc" id="cam" aria-label="¿Puedo aparcar aquí? Foto"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg></button></div>
-<div class="rail"><button type="button" class="fab" id="compass" aria-label="Norte / Norte"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l4 9h-8z" fill="currentColor"/><path d="M12 21l-4-9h8z" opacity=".35" fill="currentColor"/></svg></button><button type="button" class="fab" id="loc" aria-label="Centrar / Centrar">
+  <div class="tbtn"><button type="button" class="fab" id="compass" aria-label="Norte / Norte"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l4 9h-8z" fill="currentColor"/><path d="M12 21l-4-9h8z" opacity=".35" fill="currentColor"/></svg></button><button type="button" class="fab" id="loc" aria-label="Centrar / Centrar">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>
-  </button></div>
+  </button><button type="button" class="fab" id="mic" aria-label="Control por voz"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button type="button" class="fab fcam" id="cam" aria-label="¿Puedo aparcar aquí? Foto"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg></button><button type="button" class="lang" id="gear" aria-label="Ajustes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></button></div>
+</div>
+<div class="hsrow"><button type="button" class="sbar" id="srch" aria-label="Buscar destino"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span id="sbt">¿Dónde vas?</span></button></div>
 <div class="pills" id="pills"></div>
 <div id="toast"></div>
 <div id="card"></div>
@@ -1473,7 +1477,7 @@ var lastTap=0;document.addEventListener('touchend',function(e){var n=Date.now();
     h+='</div><div class="sgt">'+esc(tr('setMore'))+'</div><div class="sg">';
     h+=blk(tr('setNav'),seg('snav',[{v:'',l:tr('navAsk')},{v:'apple',l:'Apple'},{v:'google',l:'Google'},{v:'waze',l:'Waze'}],np));
     h+=srow(tr('setPayAfter'),tog('spa',PAYAFTER),tr('setPayAfterS'));
-    h+='</div><details class="spriv"><summary>'+esc(tr('setPriv'))+'</summary><p>'+esc(tr('privTxt'))+'</p></details>'+faqHtml()+fbHtml()+'<div class="sabout">HUECCO · v51<br>'+esc(tr('setAbout'))+'</div></div>';
+    h+='</div><details class="spriv"><summary>'+esc(tr('setPriv'))+'</summary><p>'+esc(tr('privTxt'))+'</p></details>'+faqHtml()+fbHtml()+'<div class="sabout">HUECCO · v52<br>'+esc(tr('setAbout'))+'</div></div>';
     return h;
   }
   function renderSettings(){
