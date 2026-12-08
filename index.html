@@ -481,7 +481,7 @@ html[data-theme=dark] .sbar{color:var(--txt)}
 .top{align-items:center}.top .badge{flex:0 1 auto;min-height:0!important;height:48px;padding:0 16px 0 14px!important;border-radius:24px!important}
 .top #bt{gap:6px}.top #bt .num{font-size:26px!important}.top #bt .nl{font-size:13px}
 .tbtn{margin-left:auto;display:flex;gap:8px;align-items:center;pointer-events:none}.tbtn .fab,.tbtn .lang{pointer-events:auto;width:44px!important;height:44px!important;margin:0!important}
-.tbtn .fcam{background:#2336FF!important;color:#D4FF3A!important}
+
 .hsrow{top:calc(max(12px,env(safe-area-inset-top)) + 60px)!important}.pills{top:calc(max(12px,env(safe-area-inset-top)) + 120px)!important;right:14px!important}#toast{top:calc(max(12px,env(safe-area-inset-top)) + 178px)!important}
 </style>
 </head>
@@ -1477,7 +1477,7 @@ var lastTap=0;document.addEventListener('touchend',function(e){var n=Date.now();
     h+='</div><div class="sgt">'+esc(tr('setMore'))+'</div><div class="sg">';
     h+=blk(tr('setNav'),seg('snav',[{v:'',l:tr('navAsk')},{v:'apple',l:'Apple'},{v:'google',l:'Google'},{v:'waze',l:'Waze'}],np));
     h+=srow(tr('setPayAfter'),tog('spa',PAYAFTER),tr('setPayAfterS'));
-    h+='</div><details class="spriv"><summary>'+esc(tr('setPriv'))+'</summary><p>'+esc(tr('privTxt'))+'</p></details>'+faqHtml()+fbHtml()+'<div class="sabout">HUECCO · v52<br>'+esc(tr('setAbout'))+'</div></div>';
+    h+='</div><details class="spriv"><summary>'+esc(tr('setPriv'))+'</summary><p>'+esc(tr('privTxt'))+'</p></details>'+faqHtml()+fbHtml()+'<div class="sabout">HUECCO · v53<br>'+esc(tr('setAbout'))+'</div></div>';
     return h;
   }
   function renderSettings(){
