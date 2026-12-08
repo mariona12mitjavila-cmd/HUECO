@@ -1681,7 +1681,7 @@ var lastTap=0;document.addEventListener('touchend',function(e){var n=Date.now();
       cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); URL.revokeObjectURL(url);
       var b64=cv.toDataURL('image/jpeg',.8).split(',')[1], tw=townAt(S.pos), d=new Date();
       var dn=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][d.getDay()];
-      fetch(CFG.SUPABASE_URL.replace(/\/$/,'')+'/functions/v1/sign-check',{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.SUPABASE_ANON_KEY},
+      fetch(CFG.SUPABASE_URL.replace(/\/$/,'')+'/functions/v1/sing-check',{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.SUPABASE_ANON_KEY},
         body:JSON.stringify({image:b64,device:DEVICE,lang:LANG,town:tw?tw[0]:'',now:dn+' '+d.toLocaleDateString('es-ES')+' '+hm(d.getHours())+':'+(d.getMinutes()<10?'0':'')+d.getMinutes()})})
       .then(function(r){ if(r.status===429) throw 'limit'; if(r.status===503) throw 'busy'; if(r.status===404) throw 'off'; if(!r.ok) throw 'err'; return r.json(); })
       .then(function(j){ PH.busy=false; PH.res=j; render(); })
